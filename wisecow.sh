@@ -35,7 +35,7 @@ prerequisites() {
 
 main() {
 	prerequisites
-	echo "Wisdom served on port=$SRVPORT..."
+	echo "Wisecow CI/CD deployment test - Updated version!"
 
 	while [ 1 ]; do
 		cat $RSPFILE | nc -lN $SRVPORT | handleRequest
