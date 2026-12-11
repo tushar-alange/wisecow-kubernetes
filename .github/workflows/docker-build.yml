@@ -1,5 +1,5 @@
 
-name: Build and Push Wisecow Image
+name: Build, Push and Deploy Wisecow
 
 on:
   push:
@@ -31,3 +31,17 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/wisecow:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/wisecow:${{ github.sha }}
+
+  deploy:
+    needs: build-and-push
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Deploy to Kubernetes
+        shell: pwsh
+        run: |
+          kubectl config use-context docker-desktop
+
+          kubectl set image deployment/wisecow-deployment wisecow=${{ secrets.DOCKERHUB_USERNAME }}/wisecow:${{ github.sha }}
+
+          kubectl rollout status deployment/wisecow-deployment --timeout=180s
