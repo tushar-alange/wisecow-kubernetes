@@ -19,7 +19,7 @@ handleRequest() {
 cat <<EOF > $RSPFILE
 HTTP/1.1 200
 
-
+<h1>Wisecow CI/CD deployment test - Updated version!</h1>
 <pre>`cowsay $mod`</pre>
 EOF
 }
