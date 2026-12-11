@@ -38,7 +38,7 @@ jobs:
 
     steps:
       - name: Deploy to Kubernetes
-        shell: pwsh
+        shell: powershell
         run: |
           kubectl config use-context docker-desktop
 
