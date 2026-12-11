@@ -1,28 +1,84 @@
-# Cow wisdom web server
+# Wisecow Application – Docker & Kubernetes Deployment
 
-## Prerequisites
+## 1. Project Overview
 
+Wisecow is a simple application containerized using Docker and deployed on Kubernetes. The project demonstrates containerization, orchestration, HTTPS configuration, and automated CI/CD.
+
+## 2. Technologies Used
+
+- Docker – Application containerization
+- Kubernetes – Container orchestration
+- Docker Hub – Docker image storage
+- NGINX Ingress Controller – External application access
+- OpenSSL – TLS certificate generation
+- GitHub Actions – CI/CD automation
+
+## 3. Architecture
+
+1. Source code is stored in GitHub.
+2. GitHub Actions builds the Docker image.
+3. The image is pushed to Docker Hub.
+4. Kubernetes pulls the image and runs application containers in Pods.
+5. NGINX Ingress handles external access using HTTPS.
+
+## 4. Deployment
+
+### Build Docker Image
+
+```bash
+docker build -t wisecow .
 ```
-sudo apt install fortune-mod cowsay -y
+
+### Run Locally
+
+```bash
+docker run -d -p 4499:4499 wisecow
 ```
 
-## How to use?
+### Deploy on Kubernetes
 
-1. Run `./wisecow.sh`
-2. Point the browser to server port (default 4499)
+```bash
+kubectl apply -f k8s/
+```
 
-## What to expect?
-![wisecow](https://github.com/nyrahul/wisecow/assets/9133227/8d6bfde3-4a5a-480e-8d55-3fef60300d98)
+### Verify Deployment
 
-# Problem Statement
-Deploy the wisecow application as a k8s app
+```bash
+kubectl get pods
+kubectl get services
+kubectl get ingress
+```
 
-## Requirement
-1. Create Dockerfile for the image and corresponding k8s manifest to deploy in k8s env. The wisecow service should be exposed as k8s service.
-2. Github action for creating new image when changes are made to this repo
-3. [Challenge goal]: Enable secure TLS communication for the wisecow app.
+## 5. CI/CD Pipeline
 
-## Expected Artifacts
-1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
-2. Github repo with corresponding github action.
-3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+GitHub Actions automates the following process:
+
+- Builds the Docker image on code push.
+- Pushes the image to Docker Hub.
+- Updates the Kubernetes Deployment with the latest image.
+- Verifies successful rollout.
+
+## 6. Screenshots
+
+### Docker Image (Docker Desktop)
+![Docker Image](screenshots/docker-desktop.png)
+
+### Docker Hub Repository
+![Docker Hub](screenshots/docker-hub.png)
+
+### Kubernetes Pods
+![Kubernetes Pods](screenshots/kubernetes-pods.png)
+
+### Ingress Configuration
+![Ingress](screenshots/ingress.png)
+
+### GitHub Actions CI/CD
+![GitHub Actions](screenshots/github-actions.png)
+
+### Application Running over HTTPS
+![Wisecow HTTPS](screenshots/wisecow-https.png)
+
+
+## 7. Repository
+
+GitHub: https://github.com/tushar-alange/wisecow-kubernetes
